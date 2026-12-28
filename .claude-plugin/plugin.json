@@ -1,0 +1,13 @@
+{
+  "name": "bodyreadout",
+  "author": {"name": "davo20019"},
+  "version": "1.0.0",
+  "description": "Connect to the reports you share from BodyReadout on your phone using the local Mac app.",
+  "mcpServers": {
+    "bodyreadout-claude": {
+      "type": "stdio",
+      "command": "/bin/sh",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/bodyreadout", "claude"]
+    }
+  }
+}

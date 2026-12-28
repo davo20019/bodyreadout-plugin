@@ -1,0 +1,15 @@
+#!/bin/sh
+# Preserve stdin and stdout for MCP. The Mac app owns the temporary grant.
+set -eu
+case "${1:-}" in
+    chatgpt|claude) ;;
+    *) echo "Expected a supported BodyReadout client." >&2; exit 2 ;;
+esac
+for folder in "$HOME/Applications" /Applications; do
+    app="$folder/BodyReadout.app/Contents/MacOS/BodyReadout"
+    if [ -x "$app" ]; then
+        exec "$app" --phone-mcp "$1"
+    fi
+done
+echo "Install BodyReadout for Mac in Applications and open AI Assistants to pair your phone." >&2
+exit 1

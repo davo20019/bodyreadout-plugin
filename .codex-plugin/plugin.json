@@ -1,0 +1,10 @@
+{
+  "name": "bodyreadout",
+  "version": "1.0.0",
+  "description": "Connect to the reports you share from BodyReadout on your phone using the local Mac app.",
+  "mcpServers": "./desktop.json",
+  "interface": {
+    "displayName": "BodyReadout",
+    "shortDescription": "Use reports shared by your paired phone on this Mac."
+  }
+}

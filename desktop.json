@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "bodyreadout-desktop": {
+      "type": "stdio",
+      "command": "/bin/sh",
+      "args": [
+        "-c",
+        "for dir in \"$HOME/Applications\" /Applications; do app=\"$dir/BodyReadout.app/Contents/MacOS/BodyReadout\"; if [ -x \"$app\" ]; then exec \"$app\" --phone-mcp chatgpt; fi; done; echo \"Install BodyReadout for Mac in Applications.\" >&2; exit 1"
+      ]
+    }
+  }
+}
