@@ -24,21 +24,27 @@ codex plugin add bodyreadout@davo20019
 /plugin install bodyreadout@davo20019
 ```
 
-## Start a session
+## Pair your phone
 
 1. Connect your Mac and phone to the same private Wi-Fi.
-2. On your Mac open **BodyReadout → AI Assistants**. On your phone choose **Phone server → Sharing → AI assistant**. Select your permissions and start sharing.
-3. Pair from your Mac using the phone QR code or enter the address, fingerprint and single-use code. Keep the phone on Sharing.
+2. On your Mac open **BodyReadout → AI Assistants**. On your phone open **Phone server → Sharing**. For 15 minutes, choose **AI assistant**. For ongoing read-only access on builds that support it, choose **Trust a Mac**. Select the permissions and start pairing.
+3. Pair from your Mac using the phone QR code or enter the address, fingerprint and single-use code. Keep Sharing open until pairing finishes.
 4. Enable **ChatGPT Desktop** for the OpenAI plugin, or **Claude Code** for the Claude plugin. In builds that offer manual setup, choose **Allow**. The standalone Codex connection uses a separate permission. If Claude Code already reports both a direct server and this plugin, use only one to avoid duplicate tools.
 5. Start a new local chat or reconnect MCP. To test without requesting any reports, ask the assistant to list the available BodyReadout tool names without calling them.
 
-The server advertises tools based on your current permissions. To change permissions, stop sharing and start a new session. If the client shows no tools, check the phone session and reopen the client. Web and mobile chats cannot launch programs on your Mac.
+The server advertises tools based on your permissions. If no tools appear, check Sharing on the phone and reopen the client.
+
+**Temporary sessions** end after 15 minutes, when you leave Sharing or when you tap **Stop sharing**. Start a new session to reconnect.
+
+**Trusted Mac** remembers one Mac and its selected read-only permissions. You can leave Sharing after connecting. Use **Pause access** and **Resume access** on your phone to stop and restart without a new code. After a restart or network change you may need to resume access and update the address in the Mac app. Use **Revoke Mac** on the phone to invalidate the connection for all assistants. To change permissions, revoke and pair again.
+
+Web and mobile chats cannot launch programs on your Mac.
 
 ## Privacy
 
 Only connect assistants you trust. Each enabled assistant can request everything you approved on the phone. Results can reach the assistant’s model provider. Some optional permissions also allow public workout messages or meal updates.
 
-The launcher passes no pairing codes or credentials on the command line. It looks for BodyReadout.app in your own Applications folder and then in the shared Applications folder. The phone ends access when you stop sharing, leave the screen or reach the 15-minute limit. Previously returned results may remain in the client.
+The launcher passes no pairing codes or credentials on the command line. It looks for BodyReadout.app in your own Applications folder and then in the shared Applications folder. The Mac app keeps the pairing credential in its private Application Support folder. Previously returned results may remain in the client.
 
 ## License
 
